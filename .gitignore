@@ -1,0 +1,19 @@
+# Java / Maven
+target/
+*.jar
+*.war
+*.class
+.mvn/
+!/.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Persisted Local Vector Store Data
+data/
+
+# Logs
+*.log
