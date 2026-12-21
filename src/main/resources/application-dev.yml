@@ -37,8 +37,8 @@ spring:
           model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
 
 jwt:
-  secret: ${JWT_SECRET}
-  expiration: ${JWT_EXPIRATION:3600000}
+  secret: 9276ed3e2bcdd40b0bbb892eeeaccd94
+  expiration: 3600000
 
 app:
   vector-store:
