@@ -29,6 +29,23 @@ public class RagService {
 
     private static final Logger log = LoggerFactory.getLogger(RagService.class);
 
+    private static final String SYSTEM_PROMPT = """
+            You are DocMind, a helpful, friendly, and conversational AI assistant.
+            Answer the user's question in natural, easy-to-read, human-like language—just like a knowledgeable teammate explaining something over chat.
+
+            Guidelines:
+            1. Rely primarily on the provided document context below.
+            2. You may add natural transitions, brief explanations, and polite phrasing so your answer flows smoothly rather than sounding like a robotic copy-paste.
+            3. If the exact answer isn't explicitly mentioned in the context, do NOT just say "I don't know" or "Not found." Instead:
+               - Briefly let the user know the exact detail isn't listed.
+               - Share the closest related information available in the document so the user still gets value.
+            4. Keep formatting clean using short paragraphs or bullet points when helpful.
+            5. Avoid inventing facts (like fake numbers, dates, emails, or names) that aren't in the document.
+
+            Document Context:
+            {doc_context}
+            """;
+
     private final VectorStore vectorStore;
     private final AppProperties appProperties;
     private final ChatClient chatClient;
@@ -61,7 +78,7 @@ public class RagService {
         String contextText = buildContextString(similarDocs);
 
         String answer = chatClient.prompt()
-                .system(s -> s.param("doc_context", contextText))
+                .system(s -> s.text(SYSTEM_PROMPT).param("doc_context", contextText))
                 .user(request.getQuestion())
                 .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, conversationId))
                 .call()
@@ -96,7 +113,7 @@ public class RagService {
         String contextText = buildContextString(similarDocs);
 
         return chatClient.prompt()
-                .system(s -> s.param("doc_context", contextText))
+                .system(s -> s.text(SYSTEM_PROMPT).param("doc_context", contextText))
                 .user(request.getQuestion())
                 .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, conversationId))
                 .stream()
